@@ -68,6 +68,7 @@ class Block extends React.Component {
           isEdit: true,
         },
         () => {
+          // eslint-disable-next-line no-unused-expressions
           this.refEdit?.focus?.()
         }
       )
@@ -144,6 +145,8 @@ class Block extends React.Component {
         package_barcode,
         split_package_qrcode,
         sku_security_qrcode,
+        inbound_qrcode,
+        inbound_barcode,
       },
       data,
       config,
@@ -581,6 +584,58 @@ class Block extends React.Component {
           style={{ width: '100%', height: '100%' }}
           data-placeholder='仓位二维码'
         />
+      )
+    } else if (type === 'inbound_qrcode') {
+      /** 入库验收二维码，码值为整串 INBOUND:<规格ID>:<订单号>，不加前缀 */
+      content = isStation ? (
+        <QrCode
+          value={template(inbound_qrcode, data)}
+          size={parseInt(style.height)}
+        />
+      ) : (
+        <div
+          data-inboundqrcode={template(inbound_qrcode, data)}
+          data-width={style.width}
+          data-height={style.height}
+          data-name={index}
+          style={{ width: '100%', height: '100%' }}
+          data-placeholder='入库验收二维码'
+        />
+      )
+    } else if (type === 'inbound_barcode') {
+      /** 入库验收条形码，码值为整串 INBOUND:<规格ID>:<订单号>，不加前缀 */
+      content = isStation ? (
+        <>
+          <BarCode
+            needResize
+            value={template(inbound_barcode, data)}
+            textMargin={0}
+            margin={0}
+            height={parseInt(style.height) - 14}
+            width={1}
+            displayValue={false}
+            dataName={inbound_barcode}
+            background='transparent'
+          />
+          <div style={{ marginLeft: '50px' }}>
+            {template(inbound_barcode, data)}
+          </div>
+        </>
+      ) : (
+        <div
+          data-inboundbarcode='入库验收条形码'
+          data-name={index}
+          style={{ width: '100%', height: '100%' }}
+        >
+          <svg
+            style={{ height: '100%', width: '100%' }}
+            data-inboundbarcode={template(inbound_barcode, data)}
+            // 需要减去14才能打印出正确高度
+            data-height={parseInt(style.height) - 14}
+            data-name={index}
+            id={`inboundbarcode${template(inbound_barcode, data)}`}
+          />
+        </div>
       )
     } else if (type === 'customer_barcode') {
       content = (

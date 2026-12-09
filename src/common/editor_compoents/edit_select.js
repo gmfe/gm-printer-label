@@ -192,6 +192,17 @@ class EditSelect extends React.Component {
                 onClick={this.handleInsert.bind(this, v.value)}
               >
                 {v.text}
+                {v.tip && (
+                  <span
+                    className='gm-printer-label-edit-insert-tip'
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    ？
+                    <span className='gm-printer-label-edit-insert-tip-content'>
+                      {v.tip}
+                    </span>
+                  </span>
+                )}
               </button>
             )
           })}

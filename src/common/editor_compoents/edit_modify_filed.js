@@ -95,7 +95,8 @@ class EditModifyFiled extends React.Component {
           type === 'customized_qrcode' ||
           type === 'package_barcode' ||
           type === 'split_package_qrcode' ||
-          type === 'sku_security_qrcode') && (
+          type === 'sku_security_qrcode' ||
+          type === 'inbound_qrcode') && (
           <div>
             <Size
               style={style}
@@ -186,6 +187,20 @@ class EditModifyFiled extends React.Component {
           </div>
         )}
         {type === 'spec_barcode' && (
+          <div>
+            <Size
+              style={style}
+              withoutWidth
+              onChange={this.handleChangeBlock.bind(this, 'style')}
+            />
+            <div>
+              <button onClick={this.handleRotateBarcode}>
+                {i18next.t('旋转')}
+              </button>
+            </div>
+          </div>
+        )}
+        {type === 'inbound_barcode' && (
           <div>
             <Size
               style={style}
