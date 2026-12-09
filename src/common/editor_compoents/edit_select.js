@@ -197,7 +197,7 @@ class EditSelect extends React.Component {
                     className='gm-printer-label-edit-insert-tip'
                     onClick={(e) => e.stopPropagation()}
                   >
-                    ？
+                    ?
                     <span className='gm-printer-label-edit-insert-tip-content'>
                       {v.tip}
                     </span>

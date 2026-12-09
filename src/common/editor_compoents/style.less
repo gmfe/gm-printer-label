@@ -120,21 +120,27 @@
       white-space: nowrap;
     }
 
-    // 插入按钮「？」提示：shadow DOM 内无宿主组件库，纯 CSS hover tooltip
+    // 插入按钮「?」提示：shadow DOM 内无宿主组件库，纯 CSS hover tooltip
     .gm-printer-label-edit-insert-tip {
       position: relative;
-      display: inline-block;
-      margin-left: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 4px;
       width: 14px;
       height: 14px;
-      line-height: 14px;
+      border: 1px solid #000;
       border-radius: 50%;
-      background-color: #c8ccd4;
-      color: #fff;
-      font-size: 12px;
-      text-align: center;
+      color: #000;
+      font-size: 10px;
+      line-height: 1;
       cursor: default;
       vertical-align: middle;
+
+      &:hover {
+        border-color: #56a3f2;
+        color: #56a3f2;
+      }
 
       .gm-printer-label-edit-insert-tip-content {
         display: none;
