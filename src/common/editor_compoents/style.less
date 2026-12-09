@@ -119,6 +119,46 @@
       cursor: pointer;
       white-space: nowrap;
     }
+
+    // 插入按钮「？」提示：shadow DOM 内无宿主组件库，纯 CSS hover tooltip
+    .gm-printer-label-edit-insert-tip {
+      position: relative;
+      display: inline-block;
+      margin-left: 2px;
+      width: 14px;
+      height: 14px;
+      line-height: 14px;
+      border-radius: 50%;
+      background-color: #c8ccd4;
+      color: #fff;
+      font-size: 12px;
+      text-align: center;
+      cursor: default;
+      vertical-align: middle;
+
+      .gm-printer-label-edit-insert-tip-content {
+        display: none;
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 6px);
+        transform: translateX(-50%);
+        z-index: 99;
+        width: max-content;
+        max-width: 220px;
+        padding: 6px 8px;
+        background: rgba(0, 0, 0, 0.75);
+        color: #fff;
+        font-size: 12px;
+        line-height: 1.5;
+        border-radius: 4px;
+        white-space: normal;
+        text-align: left;
+      }
+
+      &:hover .gm-printer-label-edit-insert-tip-content {
+        display: block;
+      }
+    }
   }
 
   .gm-printer-label-edit-content {
@@ -387,6 +427,30 @@
 
         &::before {
           content: attr(data-placeholder);
+          position: absolute;
+          font-style: italic;
+          left: calc(30% - 1.5em);
+          top: calc(50% - 0.5em);
+        }
+      }
+
+      div[data-inboundqrcode] {
+        outline: 1px solid red;
+
+        &::before {
+          content: attr(data-placeholder);
+          position: absolute;
+          font-style: italic;
+          left: calc(30% - 1.5em);
+          top: calc(50% - 0.5em);
+        }
+      }
+
+      div[data-inboundbarcode] {
+        outline: 1px solid red;
+
+        &::before {
+          content: attr(data-inboundbarcode);
           position: absolute;
           font-style: italic;
           left: calc(30% - 1.5em);

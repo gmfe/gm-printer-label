@@ -367,6 +367,32 @@ class EditStore {
           },
         })
         break
+      case 'inbound_qrcode':
+        this.config.blocks.push({
+          type,
+          inbound_qrcode: i18next.t('{{入库验收码}}'),
+          style: {
+            position: 'absolute',
+            left: '0px',
+            top: '0px',
+            width: '60px',
+            height: '60px',
+          },
+        })
+        break
+      case 'inbound_barcode':
+        this.config.blocks.push({
+          type,
+          inbound_barcode: i18next.t('{{入库验收码}}'),
+          style: {
+            position: 'absolute',
+            left: '0px',
+            top: '0px',
+            height: '30px',
+            width: '165px',
+          },
+        })
+        break
       default:
         window.alert(i18next.t('出错啦，未识别类型，此信息不应该出现'))
         break

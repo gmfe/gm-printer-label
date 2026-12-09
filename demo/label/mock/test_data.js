@@ -1,5 +1,7 @@
 export default {
   sale_ratio: 0.5,
+  入库验收码: 'INBOUND:P12345:PL10001',
+  采购规格ID: 'P12345',
   name_pinyin: 'baoheye|0.5jin',
   sale_unit_price: 581,
   driver: { source_driver_name: null, name: '*自营司机' },
