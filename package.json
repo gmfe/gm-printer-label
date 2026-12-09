@@ -1,6 +1,6 @@
 {
   "name": "gm-printer-label",
-  "version": "3.5.1-beta.6",
+  "version": "3.5.1-beta.7",
   "description": "",
   "main": "lib/main.js",
   "scripts": {
