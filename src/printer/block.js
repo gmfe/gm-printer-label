@@ -257,6 +257,7 @@ class Block extends React.Component {
       content = isStation ? (
         <>
           <BarCode
+            hideFallbackText
             needResize
             needAutoWidth
             type={type}
@@ -467,6 +468,7 @@ class Block extends React.Component {
       content = isStation ? (
         <>
           <BarCode
+            hideFallbackText
             value={template(diycode, data)}
             textMargin={0}
             margin={0}
@@ -689,6 +691,7 @@ class Block extends React.Component {
       content = isStation ? (
         <>
           <BarCode
+            hideFallbackText
             needResize
             needAutoWidth
             type={type}
