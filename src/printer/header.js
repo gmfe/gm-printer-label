@@ -255,6 +255,7 @@ class Header extends React.Component {
       content = isStation ? (
         <>
           <BarCode
+            hideFallbackText
             value={template(barcode, data)}
             textMargin={0}
             margin={0}
@@ -397,6 +398,7 @@ class Header extends React.Component {
       content = isStation ? (
         <>
           <BarCode
+            hideFallbackText
             value={template(diycode, data)}
             textMargin={0}
             margin={0}
